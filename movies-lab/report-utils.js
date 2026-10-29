@@ -6,7 +6,7 @@ export const getShortMovies = movies =>
   );
 
 export const findByTitle = (movies, title) =>
-  movies.filter(movie => movie.title === title);
+  movies.filter(movie => movie.title === title)[0];
 
 export const getOscarsLine = movie => `Oscars:${movie?.awards?.oscars??"No Oscars"}`;
 
