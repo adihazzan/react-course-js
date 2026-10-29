@@ -13,9 +13,9 @@ export const getOscarsLine = movie => `Oscars:${movie?.awards?.oscars??"No Oscar
 export const sortByYear = movies => movies.slice().sort((a, b) => a.year - b.year);
 
 export const markAsWatched = (movies, id) => {
-  const movie = movies.find(movie => movie.id === id);
-  movie.watched = true;
-  return movies;
+  const movie = movies.map(movie => movie.id === id?{...movie, watched: !movie.watched}:movie);
+//   movie.watched = true;
+//   return movies;
 };
 
 export const renameActor = (movie, index, newName) => {
